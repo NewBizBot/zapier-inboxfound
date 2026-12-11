@@ -5,6 +5,7 @@ import {
   includeAuthHeaders,
 } from './authentication';
 import { checkBalance } from './creates/check_balance';
+import { getJob } from './creates/get_job';
 import { verifyEmail } from './creates/verify_email';
 import { APP_VERSION } from './lib/client';
 import { findEmail } from './searches/find_email';
@@ -26,6 +27,7 @@ const App = defineApp({
   },
   creates: {
     [verifyEmail.key]: verifyEmail,
+    [getJob.key]: getJob,
     [checkBalance.key]: checkBalance,
   },
 });

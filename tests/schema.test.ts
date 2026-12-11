@@ -47,6 +47,7 @@ describe('Zapier app schema integrity & hygiene', () => {
     expect(allActions.map(([key]) => key).sort()).toEqual([
       'check_balance',
       'find_email',
+      'get_job',
       'verify_email',
     ]);
 

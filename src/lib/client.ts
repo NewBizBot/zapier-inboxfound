@@ -687,6 +687,45 @@ export function formatSkippedVerifyOutput(
   };
 }
 
+export async function fetchJobWithWait(
+  z: ZObject,
+  jobId: string,
+  options: { wait?: boolean; retryPending?: boolean } = {},
+): Promise<PublicJob> {
+  const cleaned = jobId.trim();
+  if (!/^[a-zA-Z0-9_-]{8,100}$/.test(cleaned)) {
+    throw new z.errors.Error(
+      'Invalid job_id. Pass the job_id returned by Find Work Email or Verify Email Address.',
+      'InvalidInputError',
+      400,
+    );
+  }
+  const baseUrl = getBaseUrl();
+  const params = new URLSearchParams();
+  if (options.wait !== false) params.set('wait', '25');
+  if (options.retryPending) params.set('retry_pending', 'true');
+  const qs = params.toString();
+  const resp = await z.request<PublicJob>({
+    url: `${baseUrl}/api/v1/jobs/${encodeURIComponent(cleaned)}${qs ? `?${qs}` : ''}`,
+    method: 'GET',
+  });
+  const job = resp.data;
+  if (!job || typeof job.id !== 'string') {
+    throw new z.errors.Error(
+      'Unexpected response from InboxFound API (missing job ID).',
+      'UnexpectedResponseError',
+      resp.status,
+    );
+  }
+  return job;
+}
+
+export function formatJobStatusOutput(job: PublicJob): FindActionOutput | VerifyActionOutput {
+  return job.operation === 'find'
+    ? formatFindJobOutput(job)
+    : formatVerifyJobOutput(job, null);
+}
+
 export function formatAccountOutput(
   account: AccountSnapshot,
 ): AccountBalanceOutput {
