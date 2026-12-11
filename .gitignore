@@ -1,0 +1,10 @@
+node_modules/
+/lib/
+/build/
+coverage/
+.env
+.env.*
+.environment
+.zapierapprc
+*.log
+.DS_Store

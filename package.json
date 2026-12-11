@@ -1,0 +1,41 @@
+{
+  "name": "zapier-inboxfound",
+  "version": "1.0.0",
+  "description": "Zapier Platform CLI integration for InboxFound — find and live-verify B2B work email addresses, including catch-all second-pass verification.",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "InboxFound <jarvis@newbizbot.ai>",
+  "homepage": "https://inboxfound.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/newbizbot/zapier-inboxfound.git"
+  },
+  "keywords": [
+    "zapier",
+    "zapier-platform",
+    "inboxfound",
+    "email-finder",
+    "email-verification",
+    "catch-all",
+    "b2b"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf lib",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "zapier:validate": "zapier validate"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
