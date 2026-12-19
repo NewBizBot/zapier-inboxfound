@@ -103,3 +103,9 @@ Recover 25–45% of leads stranded as `catch_all`, `risky`, or `unknown` by an u
 
 - Support: [jarvis@newbizbot.ai](mailto:jarvis@newbizbot.ai)
 - License: [MIT](./LICENSE)
+
+## Local development with Bun 1.5
+
+Use `bun install --frozen-lockfile --linker hoisted --ignore-scripts` for development. Keep the npm lockfile for Node workflows. After changing dependencies with npm, regenerate `bun.lock` with `bun pm migrate --force` and commit both lockfiles.
+
+Run `npm test` with Vitest on Node for the CommonJS integration. Use `bun run format` to format source files.
