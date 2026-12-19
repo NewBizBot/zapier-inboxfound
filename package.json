@@ -26,6 +26,7 @@
     "build": "tsc",
     "clean": "rm -rf lib",
     "typecheck": "bun check --no-script --threads=2 --module node16 --moduleResolution node16",
+    "format": "bun fmt --no-script --single-quote src tests",
     "test": "vitest run",
     "test:watch": "vitest",
     "zapier:validate": "zapier validate"
